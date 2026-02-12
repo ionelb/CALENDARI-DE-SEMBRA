@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2d5016">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Hort Català - Calendari de Sembra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4a7c59;
+            --primary-dark: #2d5016;
+            --secondary: #8fbc8f;
+            --accent: #d4a574;
+            --bg: #f5f5dc;
+            --card: #ffffff;
+            --text: #2c3e2c;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --radius: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #f5f5dc 0%, #e8e4c9 100%);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            border-radius: 0 0 var(--radius) var(--radius);
+            box-shadow: 0 10px 30px rgba(45, 80, 22, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            background: rgba(255,255,255,0.5);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 120px;
+            z-index: 99;
+        }
+
+        .nav-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            flex: 0 0 auto;
+            padding: 0.8rem 1.2rem;
+            border: none;
+            background: white;
+            border-radius: 50px;
+            font-family: inherit;
+            font-weight: 700;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .container {
+            padding: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            padding-bottom: 100px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Search */
+        .search-box {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--secondary);
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            background: white;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(74, 124, 89, 0.1);
+        }
+
+        /* Plant Cards */
+        .plant-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .plant-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .plant-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-color: var(--secondary);
+        }
+
+        .plant-header {
+            display: flex;
+            align-items: center;
+            padding: 1.2rem;
+            gap: 1rem;
+            background: linear-gradient(to right, rgba(143, 188, 143, 0.1), transparent);
+        }
+
+        .plant-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--secondary);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .plant-title {
+            flex: 1;
+        }
+
+        .plant-title h3 {
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .plant-type {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .expand-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .plant-card.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .plant-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: #fafafa;
+        }
+
+        .plant-card.expanded .plant-details {
+            max-height: 500px;
+        }
+
+        .details-content {
+            padding: 1.2rem;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            gap: 0.8rem;
+        }
+
+        .detail-icon {
+            font-size: 1.3rem;
+            width: 30px;
+            text-align: center;
+        }
+
+        .detail-text {
+            flex: 1;
+        }
+
+        .detail-label {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .detail-value {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .months-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .month-tag {
+            padding: 0.3rem 0.8rem;
+            background: var(--secondary);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Calendar Section */
+        .calendar-legend {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            background: white;
+            padding: 0.6rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .month-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1rem;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary);
+        }
+
+        .month-name {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.8rem;
+            text-align: center;
+            text-transform: capitalize;
+        }
+
+        .month-plants {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .mini-plant {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            padding: 0.4rem;
+            background: rgba(143, 188, 143, 0.1);
+            border-radius: 8px;
+        }
+
+        .mini-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Lunar Section */
+        .lunar-intro {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lunar-intro::before {
+            content: '✨';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.5;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .moon-phase {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .lunar-calendar {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .lunar-month {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .lunar-month-header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .lunar-dates {
+            padding: 1rem;
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .lunar-event {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid;
+        }
+
+        .lunar-event.new { border-left-color: #2c3e50; }
+        .lunar-event.crescent { border-left-color: #f39c12; }
+        .lunar-event.full { border-left-color: #e74c3c; }
+        .lunar-event.waning { border-left-color: #8e44ad; }
+
+        .lunar-icon {
+            font-size: 1.5rem;
+            width: 40px;
+            text-align: center;
+        }
+
+        .lunar-info {
+            flex: 1;
+        }
+
+        .lunar-date {
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.2rem;
+        }
+
+        .lunar-desc {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (min-width: 640px) {
+            .calendar-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .plant-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Loading animation */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>🌱 Hort Català</h1>
+        <p>Calendari de sembra i guia de cultiu</p>
+    </header>
+
+    <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="showTab('plants')">🥬 Hortalisses</button>
+        <button class="tab-btn" onclick="showTab('calendar')">📅 Calendari</button>
+        <button class="tab-btn" onclick="showTab('lunar')">🌙 Lluna 2026</button>
+    </nav>
+
+    <main class="container">
+
+        <!-- PLANTS SECTION -->
+        <section id="plants" class="section active">
+            <input type="text" class="search-box" placeholder="Cerca una planta..." id="searchInput" onkeyup="filterPlants()">
+            
+            <div class="plant-grid" id="plantList">
+                <!-- Plants will be injected here -->
+            </div>
+        </section>
+
+        <!-- CALENDAR SECTION -->
+        <section id="calendar" class="section">
+            <div class="calendar-legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #4a7c59;"></div>
+                    <span>Millor època</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #8fbc8f;"></div>
+                    <span>Sembra possible</span>
+                </div>
+            </div>
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- Calendar months injected here -->
+            </div>
+        </section>
+
+        <!-- LUNAR SECTION -->
+        <section id="lunar" class="section">
+            <div class="lunar-intro">
+                <div class="moon-phase">🌑🌒🌕🌘</div>
+                <h2>Calendari Lunar 2026</h2>
+                <p>Planifica les teves sembres segons les fases lunars per obtenir millors resultats</p>
+            </div>
+            <div class="lunar-calendar" id="lunarCalendar">
+                <!-- Lunar calendar injected here -->
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>🌿 Hort Català 2026 - Cultiva amb saviesa</p>
+    </footer>
+
+    <script>
+        // Plant Database
+        const plants = [
+            {
+                id: 1,
+                name: "Tomàquet",
+                type: "Fruit",
+                icon: "🍅",
+                image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400&h=400&fit=crop",
+                sowMonths: ["Febrer", "Març", "Abril", "Maig"],
+                harvest: "5 mesos després",
+                spacing: "40-70 cm",
+                depth: "1 cm",
+                tips: "Sembra a l'interior al febrer i trasplanta al maig quan no hi hagi perill de gelades. Necessita molt sol.",
+                lunar: "Creuixent"
+            },
+            {
+                id: 2,
+                name: "Enciam",
+                type: "Fulla",
+                icon: "🥬",
+                image: "https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=400&h=400&fit=crop",
+                sowMonths: ["Gener", "Febrer", "Març", "Abril", "Agost", "Setembre", "Octubre"],
+                harvest: "3 mesos després",
+                spacing: "25-30 cm",
+                depth: "0.5 cm",
+                tips: "Es pot sembrar tot l'any excepte els mesos més calorosos. Prefereix semisombra a l'estiu.",
+                lunar: "Creuixent"
+            },
+            {
+                id: 3,
+                name: "Carbassó",
+                type: "Fruit",
+                icon: "🥒",
+                image: "https://images.unsplash.com/photo-1578859600788-17a01adf4c56?w=400&h=400&fit=crop",
+                sowMonths: ["Març", "Abril", "Maig", "Juny", "Juliol"],
+                harvest: "3 mesos després",
+                spacing: "90-100 cm",
+                depth: "2 cm",
+                tips: "Necessita molt d'espai. Sembra directa quan el perill de gelades hagi passat.",
+                lunar: "Creuixent"
+            },
+            {
+                id: 4,
+                name: "Pastanaga",
+                type: "Arrel",
+                icon: "🥕",
+                image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=400&h=400&fit=crop",
+                sowMonths: ["Febrer", "Març", "Abril", "Maig", "Setembre", "Octubre", "Novembre"],
+                harvest: "4 mesos després",
+                spacing: "10-30 cm",
+                depth: "1 cm",
+                tips: "Terra profunda i sense pedres. Sembra en línia i aclareix posteriorment.",
+                lunar: "Nova"
+            },
+            {
+                id: 5,
+                name: "Ceba",
+                type: "Bulb",
+                icon: "🧅",
+                image: "https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=400&h=400&fit=crop",
+                sowMonths: ["Febrer", "Març", "Abril", "Agost", "Setembre"],
+                harvest: "9 mesos després",
+                spacing: "10-20 cm",
+                depth: "2 cm",
+                tips: "Es pot sembrar de llavor o plantar bulbs. Necessita llum i terra fèrtil.",
+                lunar: "Nova"
+            },
+            {
+                id: 6,
+                name: "Pebrot",
+                type: "Fruit",
+                icon: "🌶️",
+                image: "https://images.unsplash.com/photo-1563565375-f3fdf5d66970?w=400&h=400&fit=crop",
+                sowMonths: ["Febrer", "Març", "Abril"],
+                harvest: "5 mesos després",
+                spacing: "50 cm",
+                depth: "0.5 cm",
+                tips: "Molt sensible al fred. Sembra a l'interior i trasplanta amb molt de compte.",
+                lunar: "Creuixent"
+            },
+            {
+                id: 7,
+                name: "Mongeta",
+                type: "Llegum",
+                icon: "🫘",
+                image: "https://images.unsplash.com/photo-1564834724105-918b73d1b9e0?w=400&h=400&fit=crop",
+                sowMonths: ["Març", "Abril", "Maig", "Juny", "Juliol"],
+                harvest: "3-4 mesos després",
+                spacing: "30-40 cm",
+                depth: "3 cm",
+                tips: "Sembra a cops de 3 granes. Fixen nitrogen al terra, ideals per rotacions.",
+                lunar: "Creuixent"
+            },
+            {
+                id: 8,
+                name: "Espinacs",
+                type: "Fulla",
+                icon: "🍃",
+                image: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400&h=400&fit=crop",
+                sowMonths: ["Gener", "Febrer", "Març", "Setembre", "Octubre", "Novembre", "Desembre"],
+                harvest: "3 mesos després",
+                spacing: "20-30 cm",
+                depth: "1 cm",
+                tips: "Evita els mesos més calorosos. Molt ràpid de collir.",
+                lunar: "Creuixent"
+            },
+            {
+                id: 9,
+                name: "All",
+                type: "Bulb",
+                icon: "🧄",
+                image: "https://images.unsplash.com/photo-1615477083313-0d240b76a6c0?w=400&h=400&fit=crop",
+                sowMonths: ["Gener", "Novembre", "Desembre"],
+                harvest: "Juny-Juliol",
+                spacing: "15 cm",
+                depth: "4 cm",
+                tips: "Es planta per dents, no per llavor. Si vols un bon aller, sembra'l pel gener.",
+                lunar: "Nova"
+            },
+            {
+                id: 10,
+                name: "Patata",
+                type: "Tuber",
+                icon: "🥔",
+                image: "https://images.unsplash.com/photo-1518977676601-b53f82ber40f?w=400&h=400&fit=crop",
+                sowMonths: ["Març", "Abril", "Juliol"],
+                harvest: "3-4 mesos després",
+                spacing: "40-70 cm",
+                depth: "10 cm",
+                tips: "Utilitza patates de sembra que han grillat. Segona tongada al juliol.",
+                lunar: "Nova"
+            },
+            {
+                id: 11,
+                name: "Col",
+                type: "Fulla",
+                icon: "🥬",
+                image: "https://images.unsplash.com/photo-1633342563724-b10df2363041?w=400&h=400&fit=crop",
+                sowMonths: ["Maig", "Juny", "Juliol"],
+                harvest: "5 mesos després",
+                spacing: "50 cm",
+                depth: "1 cm",
+                tips: "Necessita terra rica en matèria orgànica. Protegir de plagues.",
+                lunar: "Creuixent"
+            },
+            {
+                id: 12,
+                name: "Pèsols",
+                type: "Llegum",
+                icon: "🫛",
+                image: "https://images.unsplash.com/photo-1592321675774-3de57f3ee0dc?w=400&h=400&fit=crop",
+                sowMonths: ["Gener", "Febrer", "Març", "Octubre", "Novembre", "Desembre"],
+                harvest: "4 mesos després",
+                spacing: "25-40 cm",
+                depth: "3 cm",
+                tips: "Deixar en remull les llavors el dia abans. Més delicats que les faves.",
+                lunar: "Creuixent"
+            },
+            {
+                id: 13,
+                name: "Faves",
+                type: "Llegum",
+                icon: "🫘",
+                image: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=400&h=400&fit=crop",
+                sowMonths: ["Gener", "Octubre", "Novembre", "Desembre"],
+                harvest: "4 mesos després",
+                spacing: "35-45 cm",
+                depth: "5 cm",
+                tips: "Sembra en cops de 3 granes. Molt resistents al fred.",
+                lunar: "Nova"
+            },
+            {
+                id: 14,
+                name: "Carbassa",
+                type: "Fruit",
+                icon: "🎃",
+                image: "https://images.unsplash.com/photo-1570586437263-162f27db78a5?w=400&h=400&fit=crop",
+                sowMonths: ["Abril", "Maig", "Juny"],
+                harvest: "4 mesos després",
+                spacing: "1-2 m",
+                depth: "3 cm",
+                tips: "Molt expansiva. Necessita molt espai i aigua regular.",
+                lunar: "Creuixent"
+            },
+            {
+                id: 15,
+                name: "Esbergínia",
+                type: "Fruit",
+                icon: "🍆",
+                image: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=400&h=400&fit=crop",
+                sowMonths: ["Març", "Abril", "Maig"],
+                harvest: "Juliol-Octubre",
+                spacing: "40-65 cm",
+                depth: "1 cm",
+                tips: "Sembra a l'interior març-abril, trasplanta al maig. Ama la calor.",
+                lunar: "Creuixent"
+            }
+        ];
+
+        // Lunar Calendar Data 2026
+        const lunar2026 = [
+            {
+                month: "Gener",
+                events: [
+                    { phase: "full", date: "3 Gen", icon: "🌕", desc: "Cultiu amb més nutrients. Ideal per collir." },
+                    { phase: "waning", date: "10 Gen", icon: "🌘", desc: "Poda, desherbe i control de plagues." },
+                    { phase: "new", date: "18 Gen", icon: "🌑", desc: "Sembra d'arrels: pastanagues, patates, remolatxes." },
+                    { phase: "crescent", date: "25 Gen", icon: "🌒", desc: "Sembra de fulles i fruits: enciams, tomàquets." }
+                ]
+            },
+            {
+                month: "Febrer",
+                events: [
+                    { phase: "full", date: "1 Feb", icon: "🌕", desc: "Cultiu amb més nutrients. Ideal per collir." },
+                    { phase: "waning", date: "9 Feb", icon: "🌘", desc: "Poda, desherbe i control de plagues." },
+                    { phase: "new", date: "17 Feb", icon: "🌑", desc: "Sembra d'arrels: pastanagues, cebes." },
+                    { phase: "crescent", date: "24 Feb", icon: "🌒", desc: "Sembra de fulles i fruits: enciams, pebrots." }
+                ]
+            },
+            {
+                month: "Març",
+                events: [
+                    { phase: "full", date: "3 Mar", icon: "🌕", desc: "Cultiu amb més nutrients. Ideal per collir." },
+                    { phase: "waning", date: "11 Mar", icon: "🌘", desc: "Poda, desherbe i control de plagues." },
+                    { phase: "new", date: "19 Mar", icon: "🌑", desc: "Sembra d'arrels: pastanagues, cebes." },
+                    { phase: "crescent", date: "25 Mar", icon: "🌒", desc: "Sembra de fulles i fruits: enciams, tomàquets." }
+                ]
+            },
+            {
+                month: "Abril",
+                events: [
+                    { phase: "full", date: "2 Abr", icon: "🌕", desc: "Cultiu amb més nutrients. Ideal per collir." },
+                    { phase: "waning", date: "10 Abr", icon: "🌘", desc: "Poda, desherbe i control de plagues." },
+                    { phase: "new", date: "17 Abr", icon: "🌑", desc: "Sembra d'arrels: pastanagues, remolatxes." },
+                    { phase: "crescent", date: "24 Abr", icon: "🌒", desc: "Sembra de fulles i fruits: carbassons, pebrots." }
+                ]
+            },
+            {
+                month: "Maig",
+                events: [
+                    { phase: "full", date: "1 Mai", icon: "🌕", desc: "Cultiu amb més nutrients. Ideal per collir." },
+                    { phase: "waning", date: "9 Mai", icon: "🌘", desc: "Poda, desherbe i control de plagues." },
+                    { phase: "new", date: "16 Mai", icon: "🌑", desc: "Sembra d'arrels: pastanagues de tardor." },
+                    { phase: "crescent", date: "23 Mai", icon: "🌒", desc: "Sembra de fulles i fruits: mongetes, carbasses." },
+                    { phase: "full", date: "31 Mai", icon: "🌕", desc: "Segona lluna plena del mes. Cultiu premium." }
+                ]
+            },
+            {
+                month: "Juny",
+                events: [
+                    { phase: "waning", date: "8 Jun", icon: "🌘", desc: "Poda, desherbe i control de plagues." },
+                    { phase: "new", date: "15 Jun", icon: "🌑", desc: "Sembra d'arrels: rave, nap." },
+                    { phase: "crescent", date: "21 Jun", icon: "🌒", desc: "Sembra de fulles i fruits: enciam d'estiu." },
+                    { phase: "full", date: "29 Jun", icon: "🌕", desc: "Cultiu amb més nutrients. Ideal per collir." }
+                ]
+            },
+            {
+                month: "Juliol",
+                events: [
+                    { phase: "waning", date: "7 Jul", icon: "🌘", desc: "Poda, desherbe i control de plagues." },
+                    { phase: "new", date: "14 Jul", icon: "🌑", desc: "Sembra d'arrels: pastanaga de tardor." },
+                    { phase: "crescent", date: "21 Jul", icon: "🌒", desc: "Sembra de fulles: bròquil, col." },
+                    { phase: "full", date: "29 Jul", icon: "🌕", desc: "Cultiu amb més nutrients. Ideal per collir." }
+                ]
+            },
+            {
+                month: "Agost",
+                events: [
+                    { phase: "waning", date: "6 Ago", icon: "🌘", desc: "Poda, desherbe i control de plagues." },
+                    { phase: "new", date: "12 Ago", icon: "🌑", desc: "Sembra d'arrels: rave, nap." },
+                    { phase: "crescent", date: "20 Ago", icon: "🌒", desc: "Sembra de fulles: enciam, espinac." },
+                    { phase: "full", date: "28 Ago", icon: "🌕", desc: "Cultiu amb més nutrients. Ideal per collir." }
+                ]
+            },
+            {
+                month: "Setembre",
+                events: [
+                    { phase: "waning", date: "4 Set", icon: "🌘", desc: "Poda, desherbe i control de plagues." },
+                    { phase: "new", date: "11 Set", icon: "🌑", desc: "Sembra d'arrels: pastanaga, remolatxa." },
+                    { phase: "crescent", date: "18 Set", icon: "🌒", desc: "Sembra de fulles: enciam, col." },
+                    { phase: "full", date: "26 Set", icon: "🌕", desc: "Cultiu amb més nutrients. Ideal per collir." }
+                ]
+            },
+            {
+                month: "Octubre",
+                events: [
+                    { phase: "waning", date: "3 Oct", icon: "🌘", desc: "Poda, desherbe i control de plagues." },
+                    { phase: "new", date: "10 Oct", icon: "🌑", desc: "Sembra d'arrels: pastanaga, ceba." },
+                    { phase: "crescent", date: "18 Oct", icon: "🌒", desc: "Sembra de fulles: enciam, espinac." },
+                    { phase: "full", date: "26 Oct", icon: "🌕", desc: "Cultiu amb més nutrients. Ideal per collir." }
+                ]
+            },
+            {
+                month: "Novembre",
+                events: [
+                    { phase: "new", date: "9 Nov", icon: "🌑", desc: "Sembra d'arrels: all, ceba." },
+                    { phase: "crescent", date: "17 Nov", icon: "🌒", desc: "Sembra de fulles: enciam d'hivern." },
+                    { phase: "full", date: "24 Nov", icon: "🌕", desc: "Cultiu amb més nutrients. Ideal per collir." }
+                ]
+            },
+            {
+                month: "Desembre",
+                events: [
+                    { phase: "waning", date: "1 Des", icon: "🌘", desc: "Poda, desherbe i control de plagues." },
+                    { phase: "new", date: "9 Des", icon: "🌑", desc: "Sembra d'arrels: all." },
+                    { phase: "crescent", date: "17 Des", icon: "🌒", desc: "Sembra de fulles: enciam." },
+                    { phase: "full", date: "24 Des", icon: "🌕", desc: "Cultiu amb més nutrients. Ideal per collir." },
+                    { phase: "waning", date: "30 Des", icon: "🌘", desc: "Poda i preparació de l'hort per l'any vinent." }
+                ]
+            }
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPlants();
+            renderCalendar();
+            renderLunar();
+        });
+
+        // Tab Navigation
+        function showTab(tabName) {
+            // Update buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.textContent.toLowerCase().includes(tabName) || 
+                   (tabName === 'plants' && btn.textContent.includes('Hortalisses')) ||
+                   (tabName === 'calendar' && btn.textContent.includes('Calendari')) ||
+                   (tabName === 'lunar' && btn.textContent.includes('Lluna'))) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Update sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(tabName).classList.add('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Plants
+        function renderPlants(filter = "") {
+            const container = document.getElementById('plantList');
+            const filtered = plants.filter(p => 
+                p.name.toLowerCase().includes(filter.toLowerCase()) ||
+                p.type.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            container.innerHTML = filtered.map(plant => `
+                <div class="plant-card" onclick="togglePlant(${plant.id})" id="plant-${plant.id}">
+                    <div class="plant-header">
+                        <img src="${plant.image}" alt="${plant.name}" class="plant-icon" loading="lazy">
+                        <div class="plant-title">
+                            <h3>${plant.icon} ${plant.name}</h3>
+                            <span class="plant-type">${plant.type}</span>
+                        </div>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="plant-details">
+                        <div class="details-content">
+                            <div class="detail-row">
+                                <span class="detail-icon">📅</span>
+                                <div class="detail-text">
+                                    <div class="detail-label">Mesos de sembra</div>
+                                    <div class="months-tags">
+                                        ${plant.sowMonths.map(m => `<span class="month-tag">${m}</span>`).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-icon">⏱️</span>
+                                <div class="detail-text">
+                                    <div class="detail-label">Collita</div>
+                                    <div class="detail-value">${plant.harvest}</div>
+                                </div>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-icon">📏</span>
+                                <div class="detail-text">
+                                    <div class="detail-label">Marc de plantació</div>
+                                    <div class="detail-value">${plant.spacing}</div>
+                                </div>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-icon">🌱</span>
+                                <div class="detail-text">
+                                    <div class="detail-label">Profunditat</div>
+                                    <div class="detail-value">${plant.depth}</div>
+                                </div>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-icon">💡</span>
+                                <div class="detail-text">
+                                    <div class="detail-label">Consells</div>
+                                    <div class="detail-value">${plant.tips}</div>
+                                </div>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-icon">🌙</span>
+                                <div class="detail-text">
+                                    <div class="detail-label">Fase lunar recomanada</div>
+                                    <div class="detail-value">Lluna ${plant.lunar}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function togglePlant(id) {
+            const card = document.getElementById(`plant-${id}`);
+            const isExpanded = card.classList.contains('expanded');
+            
+            // Close all others
+            document.querySelectorAll('.plant-card').forEach(c => c.classList.remove('expanded'));
+            
+            // Toggle current
+            if (!isExpanded) {
+                card.classList.add('expanded');
+            }
+        }
+
+        function filterPlants() {
+            const input = document.getElementById('searchInput');
+            renderPlants(input.value);
+        }
+
+        // Render Calendar
+        function renderCalendar() {
+            const months = ["Gener", "Febrer", "Març", "Abril", "Maig", "Juny", "Juliol", "Agost", "Setembre", "Octubre", "Novembre", "Desembre"];
+            const container = document.getElementById('calendarGrid');
+            
+            container.innerHTML = months.map((month, idx) => {
+                const monthPlants = plants.filter(p => p.sowMonths.includes(month));
+                return `
+                    <div class="month-card">
+                        <div class="month-name">${month}</div>
+                        <div class="month-plants">
+                            ${monthPlants.length > 0 ? monthPlants.map(p => `
+                                <div class="mini-plant">
+                                    <span class="mini-icon">${p.icon}</span>
+                                    <span>${p.name}</span>
+                                </div>
+                            `).join('') : '<span style="color: #999; font-size: 0.8rem;">Descans de sembra</span>'}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Render Lunar Calendar
+        function renderLunar() {
+            const container = document.getElementById('lunarCalendar');
+            container.innerHTML = lunar2026.map(m => `
+                <div class="lunar-month">
+                    <div class="lunar-month-header">
+                        <span>${m.month} 2026</span>
+                        <span>🌙</span>
+                    </div>
+                    <div class="lunar-dates">
+                        ${m.events.map(e => `
+                            <div class="lunar-event ${e.phase}">
+                                <div class="lunar-icon">${e.icon}</div>
+                                <div class="lunar-info">
+                                    <div class="lunar-date">${e.date}</div>
+                                    <div class="lunar-desc">${e.desc}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript,').catch(() => {
+                // Silent fail for demo
+            });
+        }
+    </script>
+</body>
+</html>
